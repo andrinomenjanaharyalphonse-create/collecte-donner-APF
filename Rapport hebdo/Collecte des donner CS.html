@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <style>@import url('fie.css');</style>
+<head>
+  <meta charset="UTF-8">
+  <title>Collecte Journalière APF</title>
+
+</head>
+<body>
+
+  <h2>Collecte Journalière - APF</h2>
+
+  <table id="collecteTable">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Montant de la facture journalière</th>
+        <th>Patients avec tickets</th>
+        <th>Patients bénéficiaires</th>
+        <th>Nombre OF</th>
+        <th>Observation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><input type="date"></td>
+        <td><input type="number"></td>
+        <td><input type="number"></td>
+        <td><input type="number"></td>
+        <td><input type="number"></td>
+        <td><input type="text"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button class="save-btn" onclick="saveData()">💾 Sauvegarder</button>
+  <button class="save-btn" style="background:#2196F3;" onclick="addRow()">➕ Ajouter une ligne</button>
+
+  <script>
+    // Charger les données sauvegardées
+    window.onload = function() {
+      if(localStorage.getItem("collecteData")) {
+        document.querySelector("#collecteTable tbody").innerHTML = localStorage.getItem("collecteData");
+      }
+    }
+
+    // Sauvegarder les données
+    function saveData() {
+      const tableData = document.querySelector("#collecteTable tbody").innerHTML;
+      localStorage.setItem("collecteData", tableData);
+      alert("✅ Données sauvegardées !");
+    }
+
+    // Ajouter une nouvelle ligne
+    function addRow() {
+      let tbody = document.querySelector("#collecteTable tbody");
+      let newRow = `
+        <tr>
+          <td><input type="date"></td>
+          <td><input type="number"></td>
+          <td><input type="number"></td>
+          <td><input type="number"></td>
+          <td><input type="number"></td>
+          <td><input type="text"></td>
+        </tr>
+      `;
+      tbody.insertAdjacentHTML("beforeend", newRow);
+    }
+  </script>
+
+</body>
+</html>

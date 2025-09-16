@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Collecte Journalière APF</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f9f9f9;
+    }
+    h2, h3 {
+      text-align: left;
+      margin: 15px 0;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background: white;
+      margin-bottom: 20px;
+    }
+    table, th, td {
+      border: 1px solid #888;
+    }
+    th, td {
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background: #d9eaf7;
+    }
+    .btn {
+      margin: 5px;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      color: white;
+    }
+    .save-btn { background: #4CAF50; }
+    .save-btn:hover { background: #45a049; }
+    .add-btn { background: #2196F3; }
+    .add-btn:hover { background: #0b7dda; }
+    .export-btn { background: #FF9800; }
+    .export-btn:hover { background: #e68900; }
+  </style>
+</head>
+<body>
+
+  <h2>Collecte Journalière - APF</h2>
+
+  <!-- Partie 1 : Collecte journalière -->
+   <label for="APF">SELECTIONNER LE NOM DE L`APF :</label>
+<select id="APF" name="APF">
+  <option value="mg">HARITIANA Dallia</option>
+  <option value="fr">RAZAFINDARAMANANA Alexandria Victoria</option>
+  <option value="us">RAZAFINDRATSARA Benedicte Clarielle</option>
+  <option value="uk">Joslain</option>
+  <option value="uk">............</option><br>
+</select>
+
+ <label for="pays">NOM DU CSB :</label>
+<select id="CSB" name="CSB">
+  <option value="mg">SAHAVATO</option>
+  <option value="fr">ANDARA</option>
+  <option value="us">TSARARIVOTRA</option>
+  <option value="uk">AMBAHY</option>
+  <option value="uk">............</option>
+</select>
+  
+  <table id="collecteTable">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Montant de la facture journalière</th>
+        <th>Patients avec tickets</th>
+        <th>Patients bénéficiaires</th>
+        <th>Nombre OF</th>
+        <th>Observation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><input type="date"></td>
+        <td><input type="number"></td>
+        <td><input type="number"></td>
+        <td><input type="number"></td>
+        <td><input type="number"></td>
+        <td><input type="text"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button class="btn add-btn" onclick="addRow()">➕ Ajouter une ligne</button>
+  <button class="btn save-btn" onclick="saveData()">💾 Sauvegarder</button>
+
+  <!-- Partie 2 : Outils de gestion -->
+  <h3>2. Outils de gestion (fin de semaine)</h3>
+  <table id="outilsTable">
+    <thead>
+      <tr>
+        <th>Outils</th>
+        <th>Quantité en stock</th>
+        <th>Commande à faire</th>
+        <th>Autre à préciser</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>OF</td>
+        <td><input type="number"></td>
+        <td><input type="number"></td>
+        <td><input type="text"></td>
+      </tr>
+      <tr>
+        <td>RCS</td>
+        <td><input type="number"></td>
+        <td><input type="number"></td>
+        <td><input type="text"></td>
+      </tr>
+      <tr>
+        <td>Ticket blanc</td>
+        <td><input type="text" placeholder="ex: 1 Pâque"></td>
+        <td><input type="number"></td>
+        <td><input type="text"></td>
+      </tr>
+      <tr>
+        <td>Ticket bleu</td>
+        <td><input type="number"></td>
+        <td><input type="number"></td>
+        <td><input type="text"></td>
+      </tr>
+      <tr>
+        <td>PreRUMER</td>
+        <td><input type="number"></td>
+        <td><input type="number"></td>
+        <td><input type="text"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button class="btn save-btn" onclick="saveOutils()">💾 Sauvegarder Outils</button>
+  <button class="btn export-btn" onclick="exportExcel()">📤 Exporter en Excel</button>
+
+  <script>
+    // Charger les données sauvegardées au démarrage
+    window.onload = function() {
+      if(localStorage.getItem("collecteData")) {
+        document.querySelector("#collecteTable tbody").innerHTML = localStorage.getItem("collecteData");
+      }
+      if(localStorage.getItem("outilsData")) {
+        document.querySelector("#outilsTable tbody").innerHTML = localStorage.getItem("outilsData");
+      }
+    }
+
+    // Sauvegarde des données de collecte
+    function saveData() {
+      const tableData = document.querySelector("#collecteTable tbody").innerHTML;
+      localStorage.setItem("collecteData", tableData);
+      alert("✅ Données journalières sauvegardées !");
+    }
+
+    // Sauvegarde des outils
+    function saveOutils() {
+      const outilsData = document.querySelector("#outilsTable tbody").innerHTML;
+      localStorage.setItem("outilsData", outilsData);
+      alert("✅ Données outils sauvegardées !");
+    }
+
+    // Ajouter une ligne au tableau collecte
+    function addRow() {
+      let tbody = document.querySelector("#collecteTable tbody");
+      let newRow = `
+        <tr>
+          <td><input type="date"></td>
+          <td><input type="number"></td>
+          <td><input type="number"></td>
+          <td><input type="number"></td>
+          <td><input type="number"></td>
+          <td><input type="text"></td>
+        </tr>
+      `;
+      tbody.insertAdjacentHTML("beforeend", newRow);
+    }
+
+    // Exporter en Excel avec deux onglets
+    function exportExcel() {
+      let wb = XLSX.utils.book_new();
+
+      // Onglet 1 : Collecte journalière
+      let collecteRows = getTableData("collecteTable");
+      let ws1 = XLSX.utils.aoa_to_sheet(collecteRows);
+      XLSX.utils.book_append_sheet(wb, ws1, "Collecte Journalière");
+
+      // Onglet 2 : Outils de gestion
+      let outilsRows = getTableData("outilsTable");
+      let ws2 = XLSX.utils.aoa_to_sheet(outilsRows);
+      XLSX.utils.book_append_sheet(wb, ws2, "Outils de Gestion");
+
+      // Télécharger fichier Excel
+      XLSX.writeFile(wb, "Collecte_APF.xlsx");
+    }
+
+    // Récupérer données d’un tableau
+    function getTableData(tableId) {
+      let table = document.getElementById(tableId);
+      let rows = table.querySelectorAll("tr");
+      let data = [];
+      rows.forEach(row => {
+        let cols = row.querySelectorAll("td, th");
+        let rowData = [];
+        cols.forEach(col => {
+          let input = col.querySelector("input");
+          rowData.push(input ? input.value : col.innerText);
+        });
+        data.push(rowData);
+      });
+      return data;
+    }
+  </script>
+
+</body>
+</html>

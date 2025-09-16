@@ -1,0 +1,41 @@
+ <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #2196F3;
+    }
+    h2, h3 {
+      text-align: center;
+      margin: 15px 0;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background: white;
+      margin-bottom: 20px;
+    }
+    table, th, td {
+      border: 1px solid #888;
+    }
+    th, td {
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background: #d9eaf7;
+    }
+    .btn {
+      margin: 5px;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      color: white;
+    }
+    .save-btn { background: #4CAF50; }
+    .save-btn:hover { background: #45a049; }
+    .add-btn { background: #2196F3; }
+    .add-btn:hover { background: #0b7dda; }
+    .export-btn { background: #FF9800; }
+    .export-btn:hover { background: #e68900; }
+  </style>
